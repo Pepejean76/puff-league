@@ -1,0 +1,11 @@
+{
+  "name": "Puff League",
+  "short_name": "Puff League",
+  "description": "Tricks, défis et classement entre potes.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06060a",
+  "theme_color": "#06060a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
