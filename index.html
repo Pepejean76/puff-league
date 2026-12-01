@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puff League — le classement de la team</title>
+<meta name="description" content="Fiches puff, tricks, défis et classement entre potes.">
+<meta name="theme-color" content="#06060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand"><span class="dot"></span>Puff League</div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span class="pill" id="hdr-room">aucune session</span>
+    <button class="btn" id="new-session">Session</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Le nuage<br>parle pour toi.</h1>
+  <p>Fiches puff, tricks, défis et classement de la team. Chaque figure s'explique, se filme et se valide en session.</p>
+  <div class="stats">
+    <div class="stat"><b id="s-puffs">0</b><span>puffs</span></div>
+    <div class="stat"><b id="s-defis">0</b><span>défis validés</span></div>
+    <div class="stat"><b id="s-tricks">8</b><span>tricks</span></div>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button class="on" data-tab="tricks">Tricks</button>
+  <button data-tab="puffs">Puffs</button>
+  <button data-tab="defis">Défis</button>
+  <button data-tab="classement">Classement</button>
+  <button data-tab="sessions">Sessions</button>
+  <button data-tab="amis">Amis</button>
+</nav>
+
+<main>
+<section id="p-tricks">
+  <div class="filters">
+    <input id="q" placeholder="Chercher une figure...">
+    <button class="chip on" data-lvl="all">Tout</button>
+    <button class="chip" data-lvl="deb">Débutant</button>
+    <button class="chip" data-lvl="int">Intermédiaire</button>
+    <button class="chip" data-lvl="ava">Avancé</button>
+  </div>
+  <div class="grid" id="tricks"></div>
+</section>
+
+<section id="p-puffs" class="hide">
+  <div class="sect"><div><h2>Les fiches</h2><p>Pseudo, modèle, photo. Ta carte de visite.</p></div></div>
+  <div class="card" style="margin-bottom:18px">
+    <div class="row">
+      <div><label>Pseudo</label><input id="f-pseudo" placeholder="ton blaze"></div>
+      <div><label>Modèle</label><input id="f-modele" placeholder="Elfbar 6000, pêche"></div>
+    </div>
+    <div class="row field">
+      <div><label>Taff par session</label><input id="f-taff" type="number" min="0" placeholder="12"></div>
+      <div><label>Photo</label><input id="f-photo" type="file" accept="image/*"></div>
+    </div>
+    <div class="field"><label>Signature</label><input id="f-sig" placeholder="une phrase de guerrier"></div>
+    <div class="field"><button class="btn" id="add">Publier ma fiche</button></div>
+  </div>
+  <div class="grid" id="puffs"></div>
+</section>
+
+<section id="p-defis" class="hide">
+  <div class="sect"><div><h2>Défis en cours</h2><p>Un défi lancé se valide par un membre.</p></div></div>
+  <div class="card" style="margin-bottom:18px">
+    <div class="row3">
+      <div><label>Titre</label><input id="d-titre" placeholder="le nuage le plus dense"></div>
+      <div><label>Points</label><select id="d-pts"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></div>
+    </div>
+    <div class="field"><label>Règle</label><input id="d-desc" placeholder="ce qui compte comme réussi"></div>
+    <div class="field"><button class="btn" id="add-defi">Créer le défi</button></div>
+  </div>
+  <div id="defis"></div>
+</section>
+
+<section id="p-classement" class="hide">
+  <div class="sect"><div><h2>Classement</h2><p>Les points viennent des défis validés.</p></div></div>
+  <div class="card" id="rank"></div>
+</section>
+
+<section id="p-sessions" class="hide">
+  <div class="sect"><div><h2>Sessions</h2><p>Une date, des tricks imposés, une room visio.</p></div><button class="btn" id="new-session-2">Créer</button></div>
+  <div id="sessions"></div>
+</section>
+
+<section id="p-amis" class="hide">
+  <div class="sect"><div><h2>Amis</h2><p>La team s'invite, la team valide.</p></div></div>
+  <div class="card" style="margin-bottom:18px">
+    <label>Pseudo à inviter</label>
+    <div style="display:flex;gap:8px"><input id="f-ami" placeholder="le pseudo du pote"><button class="btn" id="add-ami">Inviter</button></div>
+  </div>
+  <div id="amis"></div>
+</section>
+</main>
+
+<div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
